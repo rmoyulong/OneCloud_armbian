@@ -1,16 +1,9 @@
-name: "官方版编译玩客云三代 Armbian"
+name: "官方版编译玩客云三代 Armbian-6.12"
 on:
   workflow_dispatch:
-     inputs:
-      branch_version:
-        type: choice
-        description: 选择源码分支
-        required: true
-        default: "main"
-        options:
-        - master
-        - main
-
+  push:
+    paths:
+      - ".github/workflows/Armbian.yml"
 jobs:
   prepare:
     name: Prepare
@@ -27,16 +20,21 @@ jobs:
         id: get
         run: |
            TIME=${{ steps.time.outputs.time }}
-           TAG="Armbian_玩客云三代(WS1608)官方镜像_${TIME}"
+           TAG="Armbian_玩客云三代(WS1608)官方镜像_6.12_${TIME}"
            export CORE_TAG=${TAG}
-           echo $CORE_TAG
-           
+         
            echo "CORE_TAG=$CORE_TAG" >> $GITHUB_ENV
            echo "CORE_TAG=$CORE_TAG" >> $GITHUB_OUTPUT
            echo ${{ env.CORE_TAG }}
-
+           
+           branch_version="6.12"
+           export branch_version=${branch_version}
+           echo "branch_version=$branch_version" >> $GITHUB_ENV
+           echo "branch_version=$branch_version" >> $GITHUB_OUTPUT
+           echo ${{ env.branch_version }}
     outputs:
       CORE_TAG: ${{ steps.get.outputs.CORE_TAG }} 
+      branch_version: ${{ steps.get.outputs.branch_version }}
       
   armbian_build_core:
     name: armbian-"${{ matrix.RELEASE }}"-"${{ matrix.TYPE }}"-固件编译
@@ -50,7 +48,8 @@ jobs:
           # - jammy # Ubuntu 22.04 LTS
           - noble # Ubuntu 24.04 LTS
           #- oracular # Ubuntu 24.10
-          - plucky # Ubuntu 25.04
+          #- plucky # Ubuntu 25.04
+          - resolute #Ubuntu 26.04 LTS
           # - buster # Debian 10
           # - bullseye # Debian 11
           - bookworm # Debian 12
@@ -62,13 +61,14 @@ jobs:
           #- xfce
           
     steps:
-      - uses: rmoyulong/armbian@main
+      - uses: rmoyulong/armbian_build@6.12
         with:
           armbian_token:    "${{ secrets.GITHUB_TOKEN }}"  # GitHub token
           armbian_release:    "${{ matrix.RELEASE }}"                        # userspace
           armbian_target:    "build"                        # build=image, kernel=kernel
           armbian_board:    "onecloud"                   # build target
-          armbian_branch:    "${{ inputs.branch_version }}"
+          armbian_branch:    "${{ needs.prepare.outputs.branch_version }}"
           armbian_kernel_branch:    "current"
           armbian_ui:    "${{ matrix.TYPE }}"
           armbian_release_title:    "${{ needs.prepare.outputs.CORE_TAG }}"
+
