@@ -17,7 +17,7 @@ Password: `1234`
 
 ### `BOARD`=`onecloud`
 
-### `BRANCH`={`edge`,`current`}
+### `BRANCH`={`current`}
 
 | BRANCH    | KERNEL VERSION | eMMC | HDMI | VPU |
 | :-:       | :-:            | :-:  | :-:  | :-: |
@@ -60,6 +60,7 @@ NOTE: These pins in the `dts` were measured on `V1.0 board` and have not been ve
 [`xdarklight/linux@meson-mx-integration-5.18-20220417`](https://github.com/xdarklight/linux/tree/meson-mx-integration-5.18-20220417) - the source code of `HDMI` patch
 
 [`S805_Datasheet V0.8 20150126.pdf`](https://dn.odroid.com/S805/Datasheet/S805_Datasheet%20V0.8%2020150126.pdf) - S805 datasheet
+
 
 
 

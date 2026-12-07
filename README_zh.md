@@ -1,5 +1,5 @@
 # armbian-onecloud
-[![build](https://img.shields.io/github/actions/workflow/status/rmoyulong/OneCloud_armbian/ci.yml)](https://github.com/rmoyulong/OneCloud_armbian/actions/workflows/ci.yml) [![downloads](https://img.shields.io/github/downloads/rmoyulong/OneCloud_armbian/total)](https://github.com/rmoyulong/OneCloud_armbian/releases) [![downloads@latest](https://img.shields.io/github/downloads/rmoyulong/OneCloud_armbian/latest/total)](https://github.com/rmoyulong/OneCloud_armbian/releases/latest)
+[![build](https://img.shields.io/github/actions/workflow/status/rmoyulong/OneCloud_armbian/Armbian.yml)](https://github.com/rmoyulong/OneCloud_armbian/actions/workflows/Armbian.yml) [![downloads](https://img.shields.io/github/downloads/rmoyulong/OneCloud_armbian/total)](https://github.com/rmoyulong/OneCloud_armbian/releases) [![downloads@latest](https://img.shields.io/github/downloads/rmoyulong/OneCloud_armbian/latest/total)](https://github.com/rmoyulong/OneCloud_armbian/releases/latest)
 
 [README](README.md) | [中文文档](README_zh.md)
 
@@ -17,11 +17,12 @@
 
 ### `BOARD`=`onecloud`
 
-### `BRANCH`={`edge`,`current`}
+### `BRANCH`={current`}
 
 | BRANCH    | 内核版本 | eMMC | HDMI | VPU |
 | :-:       | :-:     | :-:  | :-:  | :-: |
 | `current` | `v6.12`  | ✔️¹  | ✔️² | ✔️² |
+| `current` | `v6.18`  | ✔️¹  | ✘ | ✔️² |
 
 > ¹: 需要补丁
 >
@@ -59,3 +60,4 @@ fatload ${bootdev} 0x20800000 boot.scr && autoscr 0x20800000
 [`xdarklight/linux@meson-mx-integration-5.18-20220516`](https://github.com/xdarklight/linux/commits/meson-mx-integration-5.18-20220516) - `HDMI`补丁源码
 
 [`S805_Datasheet V0.8 20150126.pdf`](https://dn.odroid.com/S805/Datasheet/S805_Datasheet%20V0.8%2020150126.pdf) - S805数据手册
+
